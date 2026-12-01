@@ -38,16 +38,28 @@ The platform keeps two kinds of evidence distinct:
 
 ### Setup
 
+macOS or Linux
+
+```sh
+git clone https://github.com/sai161812/Drop-T.git
+cd Drop-T
+npm ci
+cp .env.example .env
+```
+
+Windows PowerShell
+
 ```powershell
 git clone https://github.com/sai161812/Drop-T.git
 Set-Location Drop-T
-npm install
+npm ci
 Copy-Item .env.example .env
 ```
 
 Add `GROQ_API_KEY` to `.env` to run live Synthetic Lab evaluations. The rest of the application works without it. Search-provider keys (`BRAVE_SEARCH_API_KEY`, `TAVILY_API_KEY`, or `SERPER_API_KEY`) are optional.
 
-```powershell
+```sh
+npm run build -w @droptest/shared
 npm run seed
 npm run dev
 ```
@@ -80,13 +92,14 @@ Seeding creates the following accounts. All use the password `Password123!`.
 ## Quality checks
 
 ```powershell
+# Build the production client and server before testing the production routes
+npm run build
+
 # Shared and server tests
 npm test
 
-# Production build
-npm run build
-
-# Browser acceptance tests
+# Install Chromium once, then run the browser acceptance tests
+npx playwright install chromium
 npm run test:e2e
 ```
 
